@@ -1,9 +1,9 @@
 # SDD: National Sports Complex chapter
 
-- **Repo:** `87_undefined/bukitjalil-pavilion-infographic`
+- **Repo:** `noowxela/bukitjalil-pavilion-infographic`
 - **Status:** `implemented`
 - **Date:** 2026-10-14
-- **Related:** [architecture.md](../architecture.md), [001-large-area-scaling.md](001-large-area-scaling.md), map-assets `areas/bukit-jalil/rules.json`
+- **Related:** [architecture.md](../../architecture.md), [001-large-area-scaling.md](001-large-area-scaling.md), map-assets `areas/bukit-jalil/rules.json`
 
 ## 1. Context / current architecture
 

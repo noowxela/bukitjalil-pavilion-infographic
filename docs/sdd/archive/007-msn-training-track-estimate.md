@@ -1,6 +1,6 @@
 # SDD: Approximate MSN training track oval (estimate)
 
-- **Repo:** `87_undefined/bukitjalil-pavilion-infographic`
+- **Repo:** `noowxela/bukitjalil-pavilion-infographic`
 - **Status:** `superseded`
 - **Date:** 2026-10-14
 - **Related:** [005-msn-training-field-pin.md](005-msn-training-field-pin.md), [006-drop-discovery-unnamed-zone.md](006-drop-discovery-unnamed-zone.md)
@@ -22,7 +22,7 @@ OSM has no `leisure=track` east of MSN Mini Stadium / Gym 2–3. User’s Google
 
 ## 4. Approach
 
-Site-drawn stadium oval (estimate): centre ~90 m east of Mini Stadium place (3.05230, 101.69058), outer ≈ standard 400 m / 8-lane envelope, infield hole, always on the stage. Pin moves to that centre; i18n marks **estimate**. Citation recorded in `src/msnTrainingTrack.ts`.
+Site-drawn stadium oval (estimate): centre ~90 m east of Mini Stadium place (3.05230, 101.69058), outer ≈ standard 400 m / 8-lane envelope, infield hole, always on the stage. Pin moves to that centre; i18n marks **estimate**. The citation was recorded in `src/msnTrainingTrack.ts`, which was deleted when this SDD was superseded.
 
 ## 5. Acceptance
 

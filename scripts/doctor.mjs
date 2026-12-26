@@ -1,10 +1,15 @@
 // Setup check for this repo and its map-assets submodule. Prints what is wrong and the command that fixes it.
-// Usage: npm run doctor   (exit code 1 when something must be fixed; warnings alone exit 0)
+// Usage: npm run doctor        (exit code 1 when something must be fixed; warnings alone exit 0)
+//        npm run doctor -- --ci  (CI: also fails on a map-assets pointer that is not on spacingouty09/map-assets,
+//                                 on uncommitted map-assets changes, and on map-assets/node_modules)
 import { execSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync } from 'node:fs';
 
 const sh = (cmd) => { try { return execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
 let errors = 0, warnings = 0;
+const ci = process.argv.includes("--ci");
+// In CI the submodule rules are hard failures; locally they stay warnings so experiments are not blocked.
+const strict = (msg, fix) => (ci ? fail : warn)(msg, fix);
 const ok = (msg) => console.log(`  ✓ ${msg}`);
 const warn = (msg, fix) => { warnings++; console.log(`  ! ${msg}${fix ? `\n      fix: ${fix}` : ''}`); };
 const fail = (msg, fix) => { errors++; console.log(`  ✗ ${msg}${fix ? `\n      fix: ${fix}` : ''}`); };
@@ -13,7 +18,7 @@ console.log('bukitjalil-pavilion-infographic doctor\n');
 
 // Node
 const major = +process.versions.node.split('.')[0];
-if (major >= 22) ok(`Node ${process.versions.node}`); else fail(`Node ${process.versions.node} is too old (need 22+)`, 'install Node 22 LTS (e.g. `nvm install 22`)');
+if (major >= 24) ok(`Node ${process.versions.node}`); else fail(`Node ${process.versions.node} is too old (need 24+)`, 'install Node 24 (e.g. `nvm install 24 && nvm use`)');
 
 // submodule present and at the commit this repo records ("git submodule status": state flag, sha, path, (describe))
 const status = sh('git submodule status map-assets');
@@ -29,11 +34,13 @@ else ok(`map-assets at ${sha.slice(0, 8)}${described ? ` (${described})` : ''}`)
 if (sha && flag !== '-' && !existsSync('map-assets/src/index.ts')) fail('map-assets/ has no src/index.ts at this commit (not a map-assets release)', 'git submodule update');
 
 if (existsSync('map-assets/.git')) {
-  if (sh('git -C map-assets status --porcelain')) warn('map-assets has uncommitted changes', 'commit them in map-assets and open a PR there (see map-assets/CONTRIBUTING.md), or discard them');
+  if (sh('git -C map-assets status --porcelain')) strict('map-assets has uncommitted changes', 'commit them in map-assets and open a PR there (see map-assets/CONTRIBUTING.md), or discard them');
   // only origin (spacingouty09/map-assets) counts: a commit that is only on a fork can't be fetched through the submodule
   const head = sh('git -C map-assets rev-parse HEAD');
-  const onOrigin = sh('git -C map-assets branch -r --contains HEAD --list "origin/*"');
-  if (head && !onOrigin) warn('the checked-out map-assets commit is not on spacingouty09/map-assets yet', 'get it there first (push, or merge your pull request from a fork) before committing the pointer here; other people cannot fetch it');
+  if (ci) sh('git -C map-assets fetch --quiet origin "+refs/heads/*:refs/remotes/origin/*" "+refs/tags/*:refs/tags/*"');
+  // branches and tags on origin both count
+  const onOrigin = sh('git -C map-assets for-each-ref --contains HEAD --format="%(refname)" refs/remotes/origin refs/tags');
+  if (head && !onOrigin) strict('the checked-out map-assets commit is not on spacingouty09/map-assets yet', 'get it there first (push, or merge your pull request from a fork) before committing the pointer here; other people cannot fetch it');
 }
 
 // one copy of three.js
@@ -45,7 +52,7 @@ else {
   if (want && minor(have) !== minor(want)) fail(`three ${have} installed, map-assets expects ${want}`, `npm install three@${want.replace(/^[^\d]*/, '')} @types/three@${minor(want)}`);
   else ok(`three ${have}${want ? ` (map-assets wants ${want})` : ''}`);
 }
-if (existsSync('map-assets/node_modules') && !lstatSync('map-assets').isSymbolicLink()) warn('map-assets/node_modules exists: a second copy of three.js can confuse the type checker', 'rm -rf map-assets/node_modules  (install map-assets deps only in a separate map-assets clone)');
+if (existsSync('map-assets/node_modules') && !lstatSync('map-assets').isSymbolicLink()) strict('map-assets/node_modules exists: a second copy of three.js can confuse the type checker', 'rm -rf map-assets/node_modules  (install map-assets deps only in a separate map-assets clone)');
 
 // convenience
 if (sh('git config --get submodule.recurse') !== 'true') warn('git does not update the submodule on pull / checkout', 'git config submodule.recurse true');

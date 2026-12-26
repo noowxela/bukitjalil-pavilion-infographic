@@ -1,9 +1,9 @@
 # SDD: Sports complex facilities (aquatic, gymnastics, runway, car parks)
 
-- **Repo:** `87_undefined/bukitjalil-pavilion-infographic`
+- **Repo:** `noowxela/bukitjalil-pavilion-infographic`
 - **Status:** `implemented`
 - **Date:** 2026-10-14
-- **Related:** [002-sports-complex-chapter.md](002-sports-complex-chapter.md), [architecture.md](../architecture.md), map-assets `areas/bukit-jalil`
+- **Related:** [002-sports-complex-chapter.md](002-sports-complex-chapter.md), [architecture.md](../../architecture.md), map-assets `areas/bukit-jalil`
 
 ## 1. Context / current architecture
 

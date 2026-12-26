@@ -1,6 +1,6 @@
 # SDD: MSN training field / runway pin
 
-- **Repo:** `87_undefined/bukitjalil-pavilion-infographic`
+- **Repo:** `noowxela/bukitjalil-pavilion-infographic`
 - **Status:** `implemented`
 - **Date:** 2026-10-14
 - **Related:** [003-sports-complex-facilities.md](003-sports-complex-facilities.md), [004-msn-discovery-and-squash-bbox.md](004-msn-discovery-and-squash-bbox.md)

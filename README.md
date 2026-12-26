@@ -1,21 +1,21 @@
 # bukitjalil-pavilion-infographic
 
-**Live (after the first deploy):** [noowxela.github.io/bukitjalil-pavilion-infographic](https://noowxela.github.io/bukitjalil-pavilion-infographic/) · **Repo:** [noowxela/bukitjalil-pavilion-infographic](https://github.com/noowxela/bukitjalil-pavilion-infographic)
+**Live:** [noowxela.github.io/bukitjalil-pavilion-infographic](https://noowxela.github.io/bukitjalil-pavilion-infographic/) · **Repo:** [noowxela/bukitjalil-pavilion-infographic](https://github.com/noowxela/bukitjalil-pavilion-infographic)
 
 A 3D scrollytelling infographic of Bukit Jalil Sports City, Kuala Lumpur: Pavilion Bukit Jalil, the National Sports Complex (Bukit Jalil National Stadium, Axiata Arena), Bukit Jalil City and Bukit Jalil Recreational Park, with LRT Line 4 (Sri Petaling) stations SP17, SP19 and SP20. Built with Vite, TypeScript and Three.js. The map (OSM data, pipeline, model) is the `bukit-jalil` spot in [map-assets](https://github.com/spacingouty09/map-assets), a git submodule.
 
-> **map-assets pin:** the submodule is pinned to the PR branch commit `8241283` (spacingouty09/map-assets#1). After that PR is merged and tagged, re-pin to the release tag **v0.2.1**: `cd map-assets && git fetch --tags && git checkout v0.2.1 && cd .. && git add map-assets`.
+> **map-assets pin:** the submodule is pinned to `09d227c` on the map-assets branch `area/bukit-jalil` (study `halfSizeM` 1950). That commit is not on map-assets `main` and is not in any release tag, so do not re-pin to a tag until the branch is released.
 
 ## Set up
 
-You need Node 22+ and git. This repo and the map, [map-assets](https://github.com/spacingouty09/map-assets), are both public, so anyone can clone them. Pushing needs write access to each repo; without it, open pull requests from a fork.
+You need Node 24+ and git. This repo and the map, [map-assets](https://github.com/spacingouty09/map-assets), are both public, so anyone can clone them. Pushing needs write access to each repo; without it, open pull requests from a fork.
 
 ### Quick start with an AI agent
 
 Copy this into your AI coding agent (Cursor, Grok, Claude Code, Codex…). It clones the site with the map inside it, sets everything up, starts the site and explains how to contribute:
 
 ```text
-Set me up to contribute to the Bukit Jalil Sports City infographic (public GitHub repo noowxela/bukitjalil-pavilion-infographic, with the public spacingouty09/map-assets as a submodule). 1) Check that I have git and Node 22+; if not, stop and tell me exactly what to install. 2) Ask me which folder to use, then run `git clone --recurse-submodules https://github.com/noowxela/bukitjalil-pavilion-infographic.git` there. 3) Open the bukitjalil-pavilion-infographic folder and follow the "First-time setup" section of its AGENTS.md. If you can't run commands yourself, give them to me one at a time and wait for the output. If I don't have write access to a repo, my pull requests go through a fork; help me set that up when I'm ready. Don't commit, push or open pull requests without asking me.
+Set me up to contribute to the Bukit Jalil Sports City infographic (public GitHub repo noowxela/bukitjalil-pavilion-infographic, with the public spacingouty09/map-assets as a submodule). 1) Check that I have git and Node 24+; if not, stop and tell me exactly what to install. 2) Ask me which folder to use, then run `git clone --recurse-submodules https://github.com/noowxela/bukitjalil-pavilion-infographic.git` there. 3) Open the bukitjalil-pavilion-infographic folder and follow the "First-time setup" section of its AGENTS.md. If you can't run commands yourself, give them to me one at a time and wait for the output. If I don't have write access to a repo, my pull requests go through a fork; help me set that up when I'm ready. Don't commit, push or open pull requests without asking me.
 ```
 
 ### By hand
@@ -69,7 +69,7 @@ No write access to this repo? Push to a fork instead: `gh repo fork --remote --r
 
 ### Updating the map
 
-The website pins a map-assets **release tag**, so map changes never land here by surprise. To move to a newer one, pick it from [map-assets/CHANGELOG.md](https://github.com/spacingouty09/map-assets/blob/main/CHANGELOG.md) and use it in place of `vX.Y.Z`:
+The website should pin a map-assets **release tag**, so map changes never land here by surprise. Today it pins branch commit `09d227c` (see the pin note at the top); the steps below apply once a release contains the Bukit Jalil changes. To move to a newer one, pick it from [map-assets/CHANGELOG.md](https://github.com/spacingouty09/map-assets/blob/main/CHANGELOG.md) and use it in place of `vX.Y.Z`:
 
 ```bash
 git -C map-assets fetch --tags
@@ -120,18 +120,21 @@ Once the PR is merged and released as a tag, move the pointer as in **Updating t
 
 ## Chapters
 
+The "Chapter" column is the English tab label; docs:check compares this table with the chapter ids in src/chapters.ts and the tab names in src/i18n/en.ts.
+
 | # | Chapter | What it shows |
 |---|---|---|
 | 00 | Overview | Whole study area, slow 360° orbit, four zones coloured (Pavilion, Sports Complex, Bukit Jalil City, park); OSM credit |
 | 01 | Landmarks | Stadium, arena, Pavilion and towers, with cited heights and facts |
-| 02 | Transit | LRT Line 4 (KVITS maroon #721422): stations SP17, SP19, SP20 (codes per Wikipedia); animated trains; tagged bus routes |
-| 03 | Roads | Lebuhraya Bukit Jalil, KESAS, MEX; Sungai Besi Expressway as a direction (outside the area); parking |
-| 04 | Massing | Height sources; planned towers (Park Green, The Vividz, Veladaz) as ghost massing |
-| 05 | Connections | Shortest OSM pedestrian paths from the stations |
-| 06 | Event day | Crowd flow from SP17 to the stadium: **illustrative**, adjustable assumptions |
-| 07 | Walking routes | Walks between the stations, Pavilion and the stadium, by cover |
-| 08 | Green & shade | Park and green areas (OSM), sun path and shade |
-| 09 | Rain & monsoon | Monthly rainfall (WMO normals, Subang) and covered vs open walking |
+| 02 | Sports | National Sports Complex: named venues and stadium roof pieces, car parks A–D and F, curated pins for the aquatic centre, stadium track, Gimnasium 3 and MSN training field, the OSM running track and pitch, and the National Squash Centre outline |
+| 03 | Transit | LRT Line 4 (KVITS maroon #721422): stations SP17, SP19, SP20 (codes per Wikipedia); animated trains; tagged bus routes |
+| 04 | Location | Lebuhraya Bukit Jalil, KESAS, MEX; Sungai Besi Expressway as a direction (outside the area); parking |
+| 05 | Massing | Height sources; planned towers (Park Green, The Vividz, Veladaz) as ghost massing |
+| 06 | Connections | Shortest OSM pedestrian paths from the stations |
+| 07 | Event day | Crowd flow from SP17 to the stadium: **illustrative**, adjustable assumptions |
+| 08 | Walking | Walks between the stations, Pavilion and the stadium, by cover |
+| 09 | Green | Park and green areas (OSM), sun path and shade |
+| 10 | Rain | Monthly rainfall (WMO normals, Subang) and covered vs open walking |
 
 ## Data and sources
 
@@ -163,7 +166,10 @@ node scripts/orbit-check.mjs      # 00 orbit, pause/resume, reduced motion
 node scripts/mobile-check.mjs     # 390×844 and landscape
 node scripts/trains-check.mjs     # Line 4 trains, colour, toggle, reduced motion
 node scripts/firstload.mjs        # first-load timing
-npm run doctor                    # Node 22, submodule pin
+npm run doctor                    # Node 24, submodule pin
+npm run checks                    # every browser check, on its own preview server (needs a GPU)
+npm run docs:check                # docs agree with the code (chapters, Node version, links, paths)
+npm run i18n:check                # no hardcoded UI text, no empty translations, numbers via fmt()
 ```
 
 The checks need a real GPU (Chrome with Metal on macOS); software rendering is too slow for the timing checks.
@@ -171,7 +177,7 @@ The checks need a real GPU (Chrome with Metal on macOS); software rendering is t
 ## CI and deployment
 
 - **CI** (`.github/workflows/ci.yml`): typecheck and build on every push and PR.
-- **Deploy** (`.github/workflows/deploy.yml`) publishes `dist/` to GitHub Pages. Not deployed yet.
+- **Deploy** (`.github/workflows/deploy.yml`) publishes `dist/` to GitHub Pages on every push to `main`. The site is live at the link at the top.
 
 ## Licence
 
