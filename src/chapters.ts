@@ -457,13 +457,13 @@ export function buildChapters(A: Area): Chapter[] {
     // ---------------- 09 green & shade ----------------
     {
       id: 9, label: T.gr.label, tab: T.gr.tab, title: T.gr.title,
-      lead: T.gr.lead(meta.center.lat.toFixed(1), fmt(noon.jun.pos.altitude, 1), fmt(noon.dec.pos.altitude, 1)),
+      lead: T.gr.lead(fmt(meta.center.lat, 1), fmt(noon.jun.pos.altitude, 1), fmt(noon.dec.pos.altitude, 1)),
       stats: nn([
         parkHa ? { fig: fmt(parkHa, 1), unit: U.ha, cap: T.gr.statPark, swatch: zoneColor('park') } : null,
         { fig: fmt(greenHa, 0), unit: U.ha, cap: T.gr.statGreen, swatch: 'var(--c-green)' },
         { fig: fmt(noon.dec.pos.altitude, 1), unit: U.deg, cap: T.gr.statNoon(T.gr.presetDates.dec, T.gr.dir[noonDir('dec')]) },
       ]),
-      source: T.gr.source(meta.center.lat.toFixed(4), meta.center.lon.toFixed(4), groundPts.length),
+      source: T.gr.source(fmt(meta.center.lat, 4), fmt(meta.center.lon, 4), groundPts.length),
       view: { target: [-300, 0, 500], azimuth: -0.35, polar: 0.78, distance: 2900 },
       park: true,
       mode: { rails: ctxRails, footways: 'hidden', routeSet: 'none', xray: false, buildingStyle: 'default', precincts: false, shadeDots: true, muteWater: true, sun: null },

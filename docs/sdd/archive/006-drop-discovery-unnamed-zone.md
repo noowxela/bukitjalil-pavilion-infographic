@@ -1,7 +1,7 @@
 # SDD: Drop discovery pins / un-highlight east unnamed roofs; training field as OSM
 
-- **Repo:** `87_undefined/bukitjalil-pavilion-infographic` (+ map-assets `bukit-jalil` rules)
-- **Status:** `implemented` (training-field outline still pending paste)
+- **Repo:** `noowxela/bukitjalil-pavilion-infographic` (+ map-assets `bukit-jalil` rules)
+- **Status:** `implemented` (training-field outline later resolved by the OSM track, see 007)
 - **Date:** 2026-10-14
 - **Related:** [004-msn-discovery-and-squash-bbox.md](004-msn-discovery-and-squash-bbox.md), [005-msn-training-field-pin.md](005-msn-training-field-pin.md)
 

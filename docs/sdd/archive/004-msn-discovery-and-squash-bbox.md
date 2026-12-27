@@ -1,9 +1,9 @@
 # SDD: MSN building discovery labels + include National Squash Centre outline
 
-- **Repo:** `87_undefined/bukitjalil-pavilion-infographic` (map-assets submodule `areas/bukit-jalil`)
+- **Repo:** `noowxela/bukitjalil-pavilion-infographic` (map-assets submodule `areas/bukit-jalil`)
 - **Status:** `implemented`
 - **Date:** 2026-10-14
-- **Related:** [architecture.md](../architecture.md), [003-sports-complex-facilities.md](003-sports-complex-facilities.md)
+- **Related:** [architecture.md](../../architecture.md), [003-sports-complex-facilities.md](003-sports-complex-facilities.md)
 
 ## 1. Context / current architecture
 

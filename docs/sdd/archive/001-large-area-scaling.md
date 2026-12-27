@@ -1,9 +1,9 @@
 # SDD: Large-area map scaling
 
-- **Repo:** `87_undefined/bukitjalil-pavilion-infographic` (model changes in the `map-assets` submodule)
+- **Repo:** `noowxela/bukitjalil-pavilion-infographic` (model changes in the `map-assets` submodule)
 - **Status:** `implemented`
 - **Date:** 2026-10-13
-- **Related:** [docs/large-area-scaling.md](../large-area-scaling.md), [docs/architecture.md](../architecture.md)
+- **Related:** [docs/large-area-scaling.md](../../large-area-scaling.md), [docs/architecture.md](../../architecture.md)
 
 ## 1. Context / current architecture
 
