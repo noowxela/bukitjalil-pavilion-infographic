@@ -96,6 +96,8 @@ export class World {
     // 00 turntable stays at one shadow draw; panning, zooming or moving the sun asks for a redraw.
     this.renderer.shadowMap.autoUpdate = false; this.renderer.shadowMap.needsUpdate = true;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    // Shader diagnostics issue synchronous GPU queries on first use; keep them enabled in development.
+    this.renderer.debug.checkShaderErrors = !import.meta.env.PROD;
     this.renderer.localClippingEnabled = true; // trains are clipped at the study-area frame
     container.appendChild(this.renderer.domElement);
 
