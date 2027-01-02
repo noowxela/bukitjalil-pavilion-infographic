@@ -94,6 +94,8 @@ const pinLayer = $('#pins');
 interface PinEl { def: PinDef; el: HTMLElement; tag: HTMLElement; stem: HTMLElement; pos: THREE.Vector3; w: number; h: number }
 let pinEls: PinEl[] = [];
 function measurePins() { for (const p of pinEls) { p.w = p.tag.offsetWidth; p.h = p.tag.offsetHeight; } }
+// Mobile tag wrapping depends on the viewport: remeasure after fit() (registered above) on resize or rotation.
+window.addEventListener('resize', measurePins); mqMobile.addEventListener?.('change', measurePins);
 function setPins(defs: PinDef[]) {
   for (const p of pinEls) { p.el.classList.add('hidden'); const el = p.el; setTimeout(() => el.remove(), 400); }
   pinEls = defs.map((def) => {
