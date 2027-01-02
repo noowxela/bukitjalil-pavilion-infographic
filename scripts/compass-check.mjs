@@ -45,9 +45,15 @@ const state = () => {
   const hitH = Math.round((b.offsetHeight - parseFloat(af.top) - parseFloat(af.bottom)) * lk * 10) / 10, hitW = Math.round((b.offsetWidth - parseFloat(af.left) - parseFloat(af.right)) * lk * 10) / 10;
   const stageS = Math.min(innerWidth / 1920, innerHeight / 1080);
   const sizes = { stageS: Math.round(stageS * 1000) / 1000, hitH, hitW, compassH: Math.round((comp[3] - comp[1]) * 10) / 10, resetH: Math.round((br[3] - br[1]) * 10) / 10, clipped: textClipped(b) };
-  // bottom-right strip: scale bar immediately right of the credit, same centre line; clear of rail, furniture, side panel
+  // bottom-right strip: the owner shows the OSM credit on 00 Overview only; other chapters show the scale bar alone.
+  // On 00 the scale bar sits immediately right of the credit, on the same centre line; always clear of rail, furniture, side panel.
   const cred = R(document.getElementById('osm-credit')), sb = R(document.getElementById('scalebar')), strip = R(document.getElementById('map-strip'));
-  const stripInfo = { rightOf: sb[0] >= cred[2] - 0.5 && sb[0] - cred[2] < 40, dyCentre: Math.round(((sb[1] + sb[3]) / 2 - (cred[1] + cred[3]) / 2) * 10) / 10, label: document.getElementById('scale-label').textContent, barW: Math.round(document.getElementById('scale-bar').getBoundingClientRect().width), inView: strip[0] >= 0 && strip[2] <= innerWidth && strip[3] <= innerHeight, hits: [] };
+  const showCredit = Number(location.hash.slice(1)) === 0;
+  const credStyle = getComputedStyle(document.getElementById('osm-credit'));
+  const creditVisible = credStyle.display !== 'none' && credStyle.visibility === 'visible' && cred[2] > cred[0];
+  const ref = showCredit ? cred : strip;
+  const scaleStandalone = sb[2] > sb[0] && sb[3] > sb[1] && sb[0] >= strip[0] - 0.5 && sb[2] <= strip[2] + 0.5;
+  const stripInfo = { chapter: location.hash, showCredit, creditVisible, scaleStandalone, rightOf: sb[0] >= cred[2] - 0.5 && sb[0] - cred[2] < 40, dyCentre: Math.round(((sb[1] + sb[3]) / 2 - (ref[1] + ref[3]) / 2) * 10) / 10, label: document.getElementById('scale-label').textContent, barW: Math.round(document.getElementById('scale-bar').getBoundingClientRect().width), inView: strip[0] >= 0 && strip[2] <= innerWidth && strip[3] <= innerHeight, hits: [] };
   for (const sel of ['#chapter-tabs', '#btn-prev', '#btn-next', '.map-furniture', '#compass', '#side-panel', '#sp-toggle', '#credit-prefix']) {
     const e = document.querySelector(sel); if (!e) continue; const r = R(e); if (r[2] - r[0] < 1) continue;
     if (sel === '#side-panel' && document.getElementById('stage').classList.contains('sp-collapsed')) continue;
@@ -65,7 +71,7 @@ const expect = (name, s, vis) => {
   if (s.clipped) bad.push(`${name}: reset text clipped`);
   if (60 * s.stageS < 42 && (s.compassH < 40 || s.compassH > 44.5)) bad.push(`${name}: small-screen compass ${s.compassH} px (want 40-44)`);
   if (s.hitH < 44 || s.hitW < 44) bad.push(`${name}: reset touch target ${s.hitW}x${s.hitH} px (< 44)`);
-  if (!s.strip.rightOf || Math.abs(s.strip.dyCentre) > 1.5 || !s.strip.inView || s.strip.hits.length) bad.push(`${name}: strip ${JSON.stringify(s.strip)}`); if (s.visible !== vis) bad.push(`${name}: expected ${vis ? 'visible' : 'hidden'}`); if (!vis && s.tab !== -1) bad.push(`${name}: hidden but focusable`); if (vis && s.tab !== 0) bad.push(`${name}: visible but not focusable`); if (s.overlaps.length) bad.push(`${name}: ${s.overlaps.join(', ')}`); console.log(name, JSON.stringify(s)); };
+  if (s.strip.creditVisible !== s.strip.showCredit || !(s.strip.showCredit ? s.strip.rightOf : s.strip.scaleStandalone) || Math.abs(s.strip.dyCentre) > 1.5 || !s.strip.inView || s.strip.hits.length) bad.push(`${name}: strip ${JSON.stringify(s.strip)}`); if (s.visible !== vis) bad.push(`${name}: expected ${vis ? 'visible' : 'hidden'}`); if (!vis && s.tab !== -1) bad.push(`${name}: hidden but focusable`); if (vis && s.tab !== 0) bad.push(`${name}: visible but not focusable`); if (s.overlaps.length) bad.push(`${name}: ${s.overlaps.join(', ')}`); console.log(name, JSON.stringify(s)); };
 const clipFurn = async (p, path, dpr = 1) => { const r = await p.evaluate(() => { const a = document.querySelector('.map-furniture').getBoundingClientRect(); return { x: a.left - 24, y: a.top - 24, width: a.width + 48, height: a.height + 48 }; }); await p.screenshot({ path, clip: r }); };
 
 // 1. main flow, EN 1920x1080
@@ -87,7 +93,13 @@ const clipFurn = async (p, path, dpr = 1) => { const r = await p.evaluate(() => 
   await p.evaluate(() => window.__mv.goTo(3)); await sleep(300); expect('chapter-change (flying)', await p.evaluate(state), false);
   await sleep(2600); expect('chapter-change (settled)', await p.evaluate(state), false);
   const z0 = (await p.evaluate(state)).strip;
-  await p.mouse.move(1100, 560); await p.mouse.wheel({ deltaY: -400 }); await sleep(900); const zs = await p.evaluate(state); expect('after-zoom', zs, true);
+  await p.mouse.move(1100, 560); await p.mouse.wheel({ deltaY: -400 }); await sleep(900);
+  // Software rendering can delay frames under load. Keep requiring a visible scale change, but allow more time for it.
+  await p.waitForFunction((before) => {
+    const el = document.getElementById('scale-bar');
+    return document.getElementById('scale-label').textContent !== before.label || Math.abs(Math.round(el.getBoundingClientRect().width) - before.barW) >= 2;
+  }, { timeout: 5000, polling: 100 }, z0).catch((e) => { if (e.name !== 'TimeoutError') throw e; });
+  const zs = await p.evaluate(state); expect('after-zoom', zs, true);
   if (zs.strip.label === z0.label && Math.abs(zs.strip.barW - z0.barW) < 2) bad.push(`scale bar did not update on zoom (${JSON.stringify(z0)} -> ${JSON.stringify(zs.strip)})`); else console.log('scale bar on zoom', z0.label, z0.barW, '->', zs.strip.label, zs.strip.barW);
   // back near the preset by hand: undo the zoom
   await p.mouse.wheel({ deltaY: 400 }); await sleep(1200); const back = await p.evaluate(state); console.log('zoom-undone', JSON.stringify(back));
